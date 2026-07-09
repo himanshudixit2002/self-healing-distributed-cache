@@ -1,0 +1,57 @@
+services:
+  node1:
+    build: .
+    hostname: node1
+    environment:
+      SHCACHE_NODE_ID: node1
+      SHCACHE_BIND_ADDR: 0.0.0.0
+      SHCACHE_API_PORT: 8080
+      SHCACHE_GOSSIP_PORT: 7946
+      SHCACHE_METRICS_PORT: 9090
+      SHCACHE_REPLICATION: 3
+      SHCACHE_READ_QUORUM: 2
+      SHCACHE_WRITE_QUORUM: 2
+    ports:
+      - "8081:8080"
+      - "9091:9090"
+    networks: [shcache]
+
+  node2:
+    build: .
+    hostname: node2
+    environment:
+      SHCACHE_NODE_ID: node2
+      SHCACHE_BIND_ADDR: 0.0.0.0
+      SHCACHE_API_PORT: 8080
+      SHCACHE_GOSSIP_PORT: 7946
+      SHCACHE_METRICS_PORT: 9090
+      SHCACHE_REPLICATION: 3
+      SHCACHE_READ_QUORUM: 2
+      SHCACHE_WRITE_QUORUM: 2
+    ports:
+      - "8082:8080"
+      - "9092:9090"
+    depends_on: [node1]
+    networks: [shcache]
+
+  node3:
+    build: .
+    hostname: node3
+    environment:
+      SHCACHE_NODE_ID: node3
+      SHCACHE_BIND_ADDR: 0.0.0.0
+      SHCACHE_API_PORT: 8080
+      SHCACHE_GOSSIP_PORT: 7946
+      SHCACHE_METRICS_PORT: 9090
+      SHCACHE_REPLICATION: 3
+      SHCACHE_READ_QUORUM: 2
+      SHCACHE_WRITE_QUORUM: 2
+    ports:
+      - "8083:8080"
+      - "9093:9090"
+    depends_on: [node1, node2]
+    networks: [shcache]
+
+networks:
+  shcache:
+    driver: bridge
